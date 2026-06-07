@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Suleman — AI & Robotics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1117;
+    --bg3: #161b25;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8eaf0;
+    --text2: #8b92a5;
+    --text3: #555d70;
+    --accent: #00e5a0;
+    --accent2: #0077ff;
+    --accent3: #ff6b35;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID SCANLINES */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,12,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* MAIN CONTENT */
+  main { position: relative; z-index: 1; }
+
+  section { padding: 5rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    max-width: none;
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--mono);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--text2);
+    background: var(--bg3);
+  }
+  .tag.green { border-color: rgba(0,229,160,0.3); color: var(--accent); background: rgba(0,229,160,0.05); }
+  .tag.blue { border-color: rgba(0,119,255,0.3); color: #4da6ff; background: rgba(0,119,255,0.05); }
+  .tag.orange { border-color: rgba(255,107,53,0.3); color: var(--accent3); background: rgba(255,107,53,0.05); }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { background: #00ffb0; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+  .sec-title {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border2);
+  }
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,160,0.5);
+  }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+  .exp-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 1rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exp-bullets li {
+    font-size: 13.5px;
+    color: var(--text2);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 4px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    border-color: rgba(0,229,160,0.25);
+    background: linear-gradient(135deg, rgba(0,229,160,0.03), var(--bg2));
+  }
+  .project-card.featured:hover { border-color: var(--accent); }
+  .project-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .badge-robotics { background: rgba(0,229,160,0.1); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); }
+  .badge-ai { background: rgba(0,119,255,0.1); color: #4da6ff; border: 1px solid rgba(0,119,255,0.2); }
+  .badge-research { background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.2); }
+  .badge-ml { background: rgba(180,130,255,0.1); color: #c49aff; border: 1px solid rgba(180,130,255,0.2); }
+
+  .project-name {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .project-tech {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tech-pill {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text3);
+  }
+  .project-stars {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .project-stars::before { content: '★'; color: #f0c040; }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .skill-name {
+    font-size: 12.5px;
+    color: var(--text2);
+  }
+  .skill-bar-wrap {
+    width: 80px;
+    height: 2px;
+    background: var(--bg3);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    border-radius: 1px;
+    background: var(--accent);
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skill-bar.blue { background: var(--accent2); }
+  .skill-bar.orange { background: var(--accent3); }
+
+  /* PAPER */
+  .paper-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .paper-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .paper-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .paper-abstract {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .paper-findings {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .finding {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 2px;
+    color: var(--accent);
+    background: rgba(0,229,160,0.04);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13.5px;
+    color: var(--text2);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .contact-row:hover { border-color: var(--accent); color: var(--text); }
+  .contact-icon {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 24px;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .availability {
+    background: rgba(0,229,160,0.06);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+  .avail-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,229,160,0.4); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+  }
+  .avail-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .avail-text {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+  }
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* CURSOR GLOW */
+  .cursor-glow {
+    position: fixed;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease, top 0.12s ease;
+    z-index: 0;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .project-card.featured { grid-column: span 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<nav>
+  <div class="nav-logo">MS / PORTFOLIO</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">AI Engineer · Robotics · Toyota, Japan</div>
+    <h1>Muhammad<br><span>Suleman</span></h1>
+    <p class="hero-sub">
+      Building autonomous systems at the intersection of robotics, computer vision, and generative AI.
+      Currently engineering multi-robot perception frameworks at Toyota Boshoku.
+    </p>
+    <div class="hero-tags">
+      <span class="tag green">Quadruped Robots</span>
+      <span class="tag green">ROS2 / Isaac Sim</span>
+      <span class="tag blue">LLM / RAG</span>
+      <span class="tag blue">Reinforcement Learning</span>
+      <span class="tag orange">PyTorch / TensorFlow</span>
+      <span class="tag">CCNA Certified</span>
+      <span class="tag">Nagoya Institute of Tech</span>
+    </div>
+    <div class="hero-cta">
+      <a href="https://github.com/sallu-786" target="_blank" class="btn btn-primary">GitHub Profile →</a>
+      <a href="https://www.linkedin.com/in/muhammad-suleman-106640m/" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">23</span>
+        <span class="stat-label">Public Repositories</span>
+      </div>
+      <div>
+        <span class="stat-num">36+</span>
+        <span class="stat-label">GitHub Stars</span>
+      </div>
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Years in AI/ML</span>
+      </div>
+      <div>
+        <span class="stat-num">M.Sc</span>
+        <span class="stat-label">Computer Science, NITech</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-header reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="exp-item reveal">
+        <div class="exp-date">APR 2024 – PRESENT</div>
+        <div class="exp-title">AI Engineer</div>
+        <div class="exp-company">Toyota Boshoku · Toyota, Japan</div>
+        <ul class="exp-bullets">
+          <li>Integrated YOLOv8 object detection with ROS2 and Unitree Go2 in Isaac Sim for real-time autonomous visual perception</li>
+          <li>Built multi-device robot control system using LLM with Model Context Protocol (MCP) to coordinate multiple Go2 instances</li>
+          <li>Delivered production-ready RAG solutions using open-source and Azure-based LLMs with multilingual prompt engineering</li>
+          <li>Deployed SOTA deep learning models for computer vision and NLP in mass-production environments using PyTorch / TensorFlow</li>
+          <li>Used GANs and diffusion models for synthetic data generation to address dataset scarcity in industrial applications</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-date">NOV 2020 – OCT 2021</div>
+        <div class="exp-title">IT Officer</div>
+        <div class="exp-company">Universal Service Fund · Islamabad, Pakistan</div>
+        <ul class="exp-bullets">
+          <li>Administered full IT infrastructure including LAN/WAN, firewalls, MS Server 2012 R2, Exchange, and Oracle ERP</li>
+          <li>Managed MS Hyper-V virtualization environment and coordinated with ISPs and service providers</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-date">AUG 2018 – APR 2020</div>
+        <div class="exp-title">Assistant Network Administrator</div>
+        <div class="exp-company">Virtual University of Pakistan · Gujar Khan, Pakistan</div>
+        <ul class="exp-bullets">
+          <li>Administered Windows Server 2012, security policy enforcement, and secure exam data dispatch for nationwide student examinations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-header reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <a href="https://github.com/sallu-786/Go2_Isaac_ros2" target="_blank" class="project-card featured reveal">
+        <div class="project-badge badge-robotics">Featured · Robotics</div>
+        <div class="project-name">Go2 Isaac ROS2 — Multi-Robot Control Framework</div>
+        <p class="project-desc">
+          Scalable ROS2-based solution for controlling multiple Unitree Go2 / Spot quadruped robots in NVIDIA Isaac Sim, with real-world transfer capability. Features YOLO-based visual perception for hazard detection, on-device gesture control, multi-robot MCP coordination, sensor fusion (IMU + LiDAR), and pretrained RL policy integration.
+        </p>
+        <div class="project-meta">
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">ROS2</span>
+            <span class="tech-pill">Isaac Sim</span>
+            <span class="tech-pill">YOLOv8</span>
+            <span class="tech-pill">MCP</span>
+          </div>
+          <span class="project-stars">29</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/sallu-786/Chainlit_Chatbot" target="_blank" class="project-card reveal">
+        <div class="project-badge badge-ai">Generative AI</div>
+        <div class="project-name">Chainlit LiteLLM Chatbot</div>
+        <p class="project-desc">
+          Production-ready web chatbot using Chainlit + FastAPI. Supports any open or closed-source LLM via LiteLLM with a single unified API. Deployable to enterprise environments.
+        </p>
+        <div class="project-meta">
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">LiteLLM</span>
+            <span class="tech-pill">Chainlit</span>
+          </div>
+          <span class="project-stars">6</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/sallu-786/Defect-Detection" target="_blank" class="project-card reveal">
+        <div class="project-badge badge-ml">Computer Vision</div>
+        <div class="project-name">Industrial Defect Inspection System</div>
+        <p class="project-desc">
+          Automated real-time defect detection using dual synchronized cameras. Deep Autoencoder model in PyTorch for anomaly detection, OpenCV polygon masking, and GPU-optimized inference pipeline with a PySimpleGUI operator interface.
+        </p>
+        <div class="project-meta">
+          <div class="project-tech">
+            <span class="tech-pill">PyTorch</span>
+            <span class="tech-pill">OpenCV</span>
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">PySimpleGUI</span>
+          </div>
+          <span class="project-stars">1</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/sallu-786/Multimodal_RAG" target="_blank" class="project-card reveal">
+        <div class="project-badge badge-ai">RAG / Multimodal</div>
+        <div class="project-name">Multimodal RAG Application</div>
+        <p class="project-desc">
+          Full-stack RAG app supporting text, images, PDFs, DOCX, Excel, PPT, and URLs. Integrates DALL-E image generation, FAISS vector search, and multi-format document ingestion with exportable chat history.
+        </p>
+        <div class="project-meta">
+          <div class="project-tech">
+            <span class="tech-pill">FAISS</span>
+            <span class="tech-pill">DALL-E</span>
+            <span class="tech-pill">LangChain</span>
+            <span class="tech-pill">Streamlit</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/sallu-786/2DLidar-Simulation" target="_blank" class="project-card reveal">
+        <div class="project-badge badge-robotics">Robotics · Simulation</div>
+        <div class="project-name">2D LiDAR Simulation</div>
+        <p class="project-desc">
+          2D LiDAR sensor simulation for robotic navigation research. Supports ray-casting and sensor fusion experiments for ground deployment in factory floor environments.
+        </p>
+        <div class="project-meta">
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">LiDAR</span>
+            <span class="tech-pill">ROS2</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="sec-header reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Research</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="paper-card reveal">
+      <div class="project-badge badge-robotics" style="margin-bottom:0.75rem">2026 · Conference Paper</div>
+      <div class="paper-title">Stair Geometry and Climbing Performance Analysis for Quadruped Robots</div>
+      <div class="paper-meta">Muhammad Suleman · Nagoya Institute of Technology · cmw14114@nitech.jp</div>
+      <p class="paper-abstract">
+        Investigated the relationship between staircase geometry and climbing success of the Unitree Go2 quadruped robot using geometric analysis and uniform RL policy in simulation (NVIDIA Isaac-Gym → MuJoCo). Key finding: stair angle is a stronger predictor of success than step height alone. Proposed robot-specific stair design guidelines that deviate from Blondel's Law.
+      </p>
+      <div class="paper-findings">
+        <span class="finding">Max step height: 20 cm</span>
+        <span class="finding">Optimal stair angle: ≤30°</span>
+        <span class="finding">Best depth: 25–35 cm</span>
+        <span class="finding">87% pass rate (vs 60% baseline)</span>
+        <span class="finding">4096 parallel envs · 20K iterations</span>
+      </div>
+    </div>
+    <div class="paper-card reveal">
+      <div class="project-badge badge-ml" style="margin-bottom:0.75rem">2023 · Master's Thesis</div>
+      <div class="paper-title">Federated Semi-Supervised Learning for Unlabeled Data using Active Learning and Label Propagation</div>
+      <div class="paper-meta">Nagoya Institute of Technology · M.Sc Computer Science</div>
+      <p class="paper-abstract">
+        Addressed class imbalance and cold-start problems in Federated Semi-Supervised Learning (FSSL) for privacy-preserving medical AI. Developed a novel method incorporating active learning via a covering lens approach to improve model convergence on unlabeled hospital data while reducing computational cost.
+      </p>
+      <div class="paper-findings">
+        <span class="finding">Federated Learning</span>
+        <span class="finding">Active Learning</span>
+        <span class="finding">Medical AI / Privacy</span>
+        <span class="finding">Label Propagation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-header reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Robotics</div>
+        <div class="skill-list">
+          <div class="skill-item"><span class="skill-name">ROS2</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div></div>
+          <div class="skill-item"><span class="skill-name">NVIDIA Isaac Sim</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+          <div class="skill-item"><span class="skill-name">MuJoCo</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Unitree Go2 / Spot</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Sensor Fusion (IMU+LiDAR)</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-list">
+          <div class="skill-item"><span class="skill-name">PyTorch</span><div class="skill-bar-wrap"><div class="skill-bar blue" data-w="92"></div></div></div>
+          <div class="skill-item"><span class="skill-name">TensorFlow / Keras</span><div class="skill-bar-wrap"><div class="skill-bar blue" data-w="85"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Reinforcement Learning</span><div class="skill-bar-wrap"><div class="skill-bar blue" data-w="80"></div></div></div>
+          <div class="skill-item"><span class="skill-name">LLM / RAG / Agents</span><div class="skill-bar-wrap"><div class="skill-bar blue" data-w="88"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Computer Vision (YOLO)</span><div class="skill-bar-wrap"><div class="skill-bar blue" data-w="90"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming</div>
+        <div class="skill-list">
+          <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div></div>
+          <div class="skill-item"><span class="skill-name">C++</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="70"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Linux / Bash</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+          <div class="skill-item"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="72"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Docker / Azure / AWS</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="78"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Networking & Infra</div>
+        <div class="skill-list">
+          <div class="skill-item"><span class="skill-name">CCNA (Cisco)</span><div class="skill-bar-wrap"><div class="skill-bar orange" data-w="90"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Windows Server / AD</span><div class="skill-bar-wrap"><div class="skill-bar orange" data-w="85"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Firewalls / Fortinet</span><div class="skill-bar-wrap"><div class="skill-bar orange" data-w="80"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Hyper-V / VMware</span><div class="skill-bar-wrap"><div class="skill-bar orange" data-w="78"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-header reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <a href="mailto:sulemanmuhammad08@gmail.com" class="contact-row">
+          <span class="contact-icon">@</span>
+          sulemanmuhammad08@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/muhammad-suleman-106640m/" target="_blank" class="contact-row">
+          <span class="contact-icon">in</span>
+          muhammad-suleman-106640m
+        </a>
+        <a href="https://github.com/sallu-786" target="_blank" class="contact-row">
+          <span class="contact-icon">gh</span>
+          github.com/sallu-786
+        </a>
+        <div class="contact-row" style="cursor:default">
+          <span class="contact-icon">📍</span>
+          Toyota, Aichi, Japan
+        </div>
+        <div class="contact-row" style="cursor:default">
+          <span class="contact-icon">☎</span>
+          (+81) 070-8527-1803
+        </div>
+      </div>
+      <div class="contact-right reveal">
+        <div class="availability">
+          <div><span class="avail-dot"></span><span class="avail-label">Open to Opportunities</span></div>
+          <p class="avail-text">
+            Currently working at Toyota Boshoku in Japan. Open to exciting roles in robotics engineering, AI research, and autonomous systems. Fluent in English and Urdu, with basic Japanese.
+          </p>
+        </div>
+        <div style="background:var(--bg2); border:1px solid var(--border); border-radius:4px; padding:1.25rem;">
+          <div style="font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem">Education</div>
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:2px">M.Sc Computer Science</div>
+          <div style="font-size:12px; color:var(--text2); margin-bottom:0.75rem">Nagoya Institute of Technology · 2021–2023</div>
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:2px">B.Sc Computer Engineering</div>
+          <div style="font-size:12px; color:var(--text2)">University of Engineering & Technology Taxila · 2012–2016</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">MUHAMMAD SULEMAN · AI ENGINEER</div>
+  <div class="footer-note">Toyota, Japan · 2026</div>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars animate on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+          const w = bar.getAttribute('data-w');
+          bar.style.width = w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-group').forEach(el => barObserver.observe(el));
+</script>
+</body>
+</html>
